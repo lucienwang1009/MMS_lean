@@ -1,14 +1,19 @@
 #!/usr/bin/env bash
-# Use the project toolchain under elan, or the pinned school-server installation.
+# Run Lake with the project's toolchain.
 set -euo pipefail
-cd "$(dirname "$0")"
-school=/home/sunshixin/lucien/mms-lean37/toolchain/lean-4.24.0-linux
 toolchain="${MMS_LEAN_TOOLCHAIN:-}"
-if [[ -z "$toolchain" && -x "$school/bin/lake" ]]; then toolchain="$school"; fi
+if [[ -n "$toolchain" && "$toolchain" != /* ]]; then toolchain="$PWD/$toolchain"; fi
+cd "$(dirname "$0")"
+version=$(sed 's/^leanprover\/lean4:v//' lean-toolchain)
+sibling="$PWD/../mms-lean37/toolchain/lean-$version-linux"
+if [[ -z "$toolchain" && -x "$sibling/bin/lake" ]]; then toolchain="$sibling"; fi
 if [[ -n "$toolchain" ]]; then
+  if [[ ! -x "$toolchain/bin/lake" ]]; then
+    echo "Cannot find executable $toolchain/bin/lake." >&2
+    exit 127
+  fi
   export PATH="$toolchain/bin:$PATH"
 elif ! command -v lake >/dev/null; then
-  version=$(sed 's/^leanprover\/lean4:v//' lean-toolchain)
   mac_cache="${XDG_CACHE_HOME:-$HOME/.cache}/mms-lean-${version%.*}/lean-$version-darwin_aarch64/bin"
   if [[ -x "$HOME/.elan/bin/lake" ]]; then
     export PATH="$HOME/.elan/bin:$PATH"
@@ -20,7 +25,7 @@ elif ! command -v lake >/dev/null; then
   fi
 fi
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
-if [[ -x "$school/bin/lake" ]] && command -v systemd-run >/dev/null; then
+if [[ -x "$sibling/bin/lake" ]] && command -v systemd-run >/dev/null; then
   exec systemd-run --user --scope --quiet --property="MemoryMax=${MMS_MEMORY_MAX:-64G}" lake "$@"
 fi
 exec lake "$@"

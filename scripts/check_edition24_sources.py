@@ -3,6 +3,7 @@ import argparse
 import ast
 from fractions import Fraction as F
 import json
+import os
 from pathlib import Path
 import re
 
@@ -47,7 +48,7 @@ def polynomial_fields(polys):
 
 PROJECT = Path(__file__).resolve().parents[1]
 CERTS = PROJECT / "MMSFormal" / "Certificates"
-DEFAULT_SOURCE = PROJECT.parent / "ideas" / "MMS_24_page_edition_sources"
+DEFAULT_SOURCE = PROJECT / "paper" / "verification"
 
 
 def read_json(path):
@@ -208,10 +209,14 @@ def compare_fixed(source, text):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("edition", nargs="?", type=Path, default=DEFAULT_SOURCE,
-                        help="MMS_24_page_edition_sources or its verification subdirectory")
+    parser.add_argument("edition", nargs="?", type=Path,
+                        default=Path(os.environ.get("MMS_EDITION24_SOURCES") or DEFAULT_SOURCE),
+                        help="edition directory or its verification subdirectory "
+                             "(default: MMS_EDITION24_SOURCES or bundled paper/verification)")
     path = parser.parse_args().edition
     source = path / "verification" if (path / "verification").is_dir() else path
+    if not (source / "verify.py").is_file():
+        parser.error(f"could not find the paper's verification/verify.py under {path}")
     archive = (CERTS / "TwelveArchive.lean").read_text()
     bands = compare_bands(source, archive)
     octics = compare_octics(source, (CERTS / "ContinuousOneMarkData.lean").read_text())

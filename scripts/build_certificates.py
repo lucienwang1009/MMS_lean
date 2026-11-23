@@ -7,12 +7,24 @@ import subprocess
 import argparse
 
 PROJECT = Path(__file__).resolve().parents[1]
-HEAVY = re.compile(
-    r"^MMSFormal\.(?:Certificates\.(TwelveSigns\.(?:Fixed|Band)Block\d+|"
-    r"FixedZero\.(?:Batch\d+|High)|ContinuousOneMark(?:LeafIndices|Mid2Leaf6|Middle[12]|Upper[AB][12])|"
-    r"Twelve\.(?:(?:Batch|Tile)\d+|F\d+K\d+R\d+)|BandTwelveRows\..+)"
-    r"|Edition24\.SexticUniformChecks\d+)$"
-)
+HEAVY_MODULES = {
+    "MMSFormal.PartB_AveragedMoments.UniformBounds": r"Checks\d+",
+    "MMSFormal.PartC_ExactVerification.BandMoments.BandTwelveRows": r".+",
+    "MMSFormal.PartC_ExactVerification.FixedMoments.FixedZero": r"High",
+    "MMSFormal.PartC_ExactVerification.FixedMoments.Twelve": r"Batch\d+",
+    "MMSFormal.PartC_ExactVerification.Minorants.TwelveSigns": r"BandBlock\d+",
+    "MMSFormal.PartC_ExactVerification.OneMark":
+        r"ContinuousOneMark(?:LeafIndices|Mid2Leaf6|Middle[12]|Upper[AB][12])",
+    "MMSFormal.SmallRank.FixedMoments.FixedZero": r"Batch\d+",
+    "MMSFormal.SmallRank.FixedMoments.Twelve": r"(?:Batch\d+|F\d+K\d+R\d+)",
+    "MMSFormal.SmallRank.FixedMoments.TwelveSigns": r"FixedBlock\d+",
+}
+
+
+def is_heavy(name):
+    package, _, module = name.rpartition(".")
+    pattern = HEAVY_MODULES.get(package)
+    return pattern is not None and re.fullmatch(pattern, module) is not None
 
 
 def dependencies(roots):
@@ -28,7 +40,7 @@ def dependencies(roots):
         deps = [line.split()[1] for line in path.read_text().splitlines()
                 if line.startswith("import ")]
         imports[name] = deps
-        todo.extend(dep for dep in deps if dep.startswith("MMS"))
+        todo.extend(dep for dep in deps if dep == "MMSFormal" or dep.startswith("MMSFormal."))
     return imports
 
 
@@ -44,7 +56,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", choices=["MMSFormal", "MMSFormal.Complete"])
     graph = dependencies([parser.parse_args().root])
-    heavy = {name for name in graph if HEAVY.fullmatch(name)}
+    heavy = {name for name in graph if is_heavy(name)}
 
     if not heavy:
         return

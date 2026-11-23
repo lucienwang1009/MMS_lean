@@ -1,6 +1,6 @@
 # The Manickam–Miklós–Singhi theorem in Lean 4
 
-[中文说明](README.zh-CN.md) · [Read the Lean proof alongside the paper](docs/proof-map.md)
+[Read the Lean proof alongside the paper](docs/proof-map.md)
 
 Let $k$ be a positive integer and $n\ge 4k$. Among the $k$-element subsets of any $n$ labelled real numbers with nonnegative total, at least $\binom{n-1}{k-1}$ have nonnegative sum. Subsets are counted by their labels, so repeated values are allowed and a sum of zero counts.
 
@@ -11,9 +11,22 @@ This repository formalizes that counting bound from *Counting Nonnegative k-Sums
 | Paper (default) | `import MMSFormal` | `MMSFormal.manickam_miklos_singhi` | Cites the small-rank result |
 | Complete | `import MMSFormal.Complete` | `MMSFormal.Complete.manickam_miklos_singhi` | Proves the small-rank result in Lean |
 
-Both proofs reduce the problem to the open starting interval $4k<n<5k$. For $1\le k\le7$ on that interval, the paper entry uses one additional axiom, `MMSFormal.Literature.small_rank`. The complete entry proves the same premise. Its audited axiom list is `propext`, `Classical.choice`, and `Quot.sound`. [Shared induction](MMSFormal/Edition24/Routing.lean) · [Literature assumption](MMSFormal/Literature/SmallRank.lean) · [Complete proof](MMSFormal/Complete.lean)
+Both proofs reduce the problem to the open starting interval $4k<n<5k$. For $1\le k\le7$ on that interval, the paper entry uses one additional axiom, `MMSFormal.Literature.small_rank`. The complete entry proves the same premise. Its audited axiom list is `propext`, `Classical.choice`, and `Quot.sound`. [Shared induction](MMSFormal/Part05StartingInterval/StartingInterval.lean) · [Complete proof](MMSFormal/Complete.lean)
 
-The main reduction and the arguments from Appendices A and B live in [MMSFormal/Edition24](MMSFormal/Edition24). [MMSFormal/Certificates](MMSFormal/Certificates) contains the numerical witnesses and the proofs that turn them into probability bounds. [MMS37](MMS37) retains its historical name from the $(37,8)$ case and supplies finite-population lemmas for general sizes.
+## Source in paper order
+
+| Paper | Lean sources |
+|---|---|
+| §1 | [Indexed populations and winning samples](MMSFormal/Part01Preliminaries) |
+| §2 | [Counting, propagation and grouping](MMSFormal/Part02MainResults) |
+| §3 | [Sampling moments and disjoint samples](MMSFormal/Part03Sampling) |
+| §4 | [Large positive and negative entries](MMSFormal/Part04LargeEntries) |
+| §5 | [Three density ranges and eight fixed pairs](MMSFormal/Part05StartingInterval) |
+| Appendix A | [Conditioning on two extreme entries](MMSFormal/PartA_TwoMarkedEntries) |
+| Appendix B | [Averaged moments and boundary estimates](MMSFormal/PartB_AveragedMoments) |
+| Appendix C | [Exact checks of the archived probability rows](MMSFormal/PartC_ExactVerification) |
+
+Within `SmallRank/`, the default entry needs one module, `Literature.lean`, which declares the cited assumption. The complete entry imports the modules proving the small-rank bound on the same starting interval. [Literature assumption](MMSFormal/SmallRank/Literature.lean) · [Small-rank proofs](MMSFormal/SmallRank)
 
 ## Build and audit
 

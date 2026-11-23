@@ -47,7 +47,7 @@ def polynomial_fields(polys):
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-CERTS = PROJECT / "MMSFormal" / "Certificates"
+EXACT_VERIFICATION = PROJECT / "MMSFormal" / "PartC_ExactVerification"
 DEFAULT_SOURCE = PROJECT / "paper" / "verification"
 
 
@@ -193,7 +193,7 @@ def compare_octics(source, text):
 
 
 def compare_fixed(source, text):
-    selected = declaration((PROJECT / "MMSFormal/Edition24/FixedRows.lean").read_text(), "rows")
+    selected = declaration((EXACT_VERIFICATION / "FixedPairs/SelectedRows.lean").read_text(), "rows")
     names = re.findall(r"\bf\d+k\d+r\d+\b", selected)
     if len(names) != 25:
         raise ValueError("expected 25 selected Lean fixed rows")
@@ -217,9 +217,9 @@ def main():
     source = path / "verification" if (path / "verification").is_dir() else path
     if not (source / "verify.py").is_file():
         parser.error(f"could not find the paper's verification/verify.py under {path}")
-    archive = (CERTS / "TwelveArchive.lean").read_text()
+    archive = (EXACT_VERIFICATION / "Archive/TwelveArchive.lean").read_text()
     bands = compare_bands(source, archive)
-    octics = compare_octics(source, (CERTS / "ContinuousOneMarkData.lean").read_text())
+    octics = compare_octics(source, (EXACT_VERIFICATION / "OneMark/ContinuousOneMarkData.lean").read_text())
     fixed = compare_fixed(source, archive)
     if len(set(bands + octics + fixed)) != 61:
         raise ValueError("expected 61 distinct edition records")

@@ -1,11 +1,11 @@
-import MMSFormal.Edition24.Routing
-import MMSFormal.Edition24.FixedRouting
-import MMSFormal.HandCases
-import MMSFormal.PacketCases
+import MMSFormal.Part05StartingInterval.StartingInterval
+import MMSFormal.SmallRank.FixedPairs.FixedRouting
+import MMSFormal.SmallRank.OrderedProofs.HandCases
+import MMSFormal.SmallRank.PacketCases
 
 namespace MMSFormal.Complete
 open Finset MMS Edition24
-open private normalized finite_cases from MMSFormal.Edition24.Routing
+open private normalized finite_cases from MMSFormal.Part05StartingInterval.StartingInterval
 open Assembly (smallInitial)
 
 private theorem smallFixed {α : Type*} [DecidableEq α] {n k : ℕ}

@@ -108,7 +108,7 @@ def audit (root : Name) (scope : Scope) : CommandElabM Unit := do
     unless allowed.contains ax do throwError "unexpected public-theorem axiom {ax}"
   let mut proofs := #[]
   for mod in env.header.modules, data in env.header.moduleData do
-    if [`MMS, `MMS37, `MMSFormal].any (·.isPrefixOf mod.module) then
+    if (`MMSFormal).isPrefixOf mod.module then
       for decl in data.constants do
         match decl with
         | .thmInfo _ | .axiomInfo _ => proofs := proofs.push decl.name

@@ -1,5 +1,5 @@
-import MMSFormal.Edition24.Routing
-import MMSFormal.Literature.SmallRank
+import MMSFormal.Part05StartingInterval.StartingInterval
+import MMSFormal.SmallRank.Literature
 
 namespace MMSFormal
 open Finset

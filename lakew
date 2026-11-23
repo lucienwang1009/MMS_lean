@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Use the project toolchain under elan, or the pinned school-server installation.
+set -euo pipefail
+cd "$(dirname "$0")"
+school=/home/sunshixin/lucien/mms-lean37/toolchain/lean-4.24.0-linux
+toolchain="${MMS_LEAN_TOOLCHAIN:-}"
+if [[ -z "$toolchain" && -x "$school/bin/lake" ]]; then toolchain="$school"; fi
+if [[ -n "$toolchain" ]]; then
+  export PATH="$toolchain/bin:$PATH"
+elif ! command -v lake >/dev/null; then
+  version=$(sed 's/^leanprover\/lean4:v//' lean-toolchain)
+  mac_cache="${XDG_CACHE_HOME:-$HOME/.cache}/mms-lean-${version%.*}/lean-$version-darwin_aarch64/bin"
+  if [[ -x "$HOME/.elan/bin/lake" ]]; then
+    export PATH="$HOME/.elan/bin:$PATH"
+  elif [[ $(uname -s) == Darwin && -x "$mac_cache/lake" ]]; then
+    export PATH="$mac_cache:$PATH"
+  else
+    echo "Install elan for the pinned Lean toolchain, or set MMS_LEAN_TOOLCHAIN." >&2
+    exit 127
+  fi
+fi
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+if [[ -x "$school/bin/lake" ]] && command -v systemd-run >/dev/null; then
+  exec systemd-run --user --scope --quiet --property="MemoryMax=${MMS_MEMORY_MAX:-64G}" lake "$@"
+fi
+exec lake "$@"

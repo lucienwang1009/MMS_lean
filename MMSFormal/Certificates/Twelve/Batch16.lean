@@ -1,0 +1,14 @@
+import MMSFormal.Certificates.MomentTwelveFixedProjectCache
+
+namespace MMSFormal.MomentTwelve.Fixed
+open Archive
+set_option Elab.async false
+set_option maxHeartbeats 0
+set_option maxRecDepth 200000
+
+certify_projected f25k6r10 with chart_f25k6r10 giving score_f25k6r10
+certify_projected f25k6r11 with chart_f25k6r11 giving score_f25k6r11
+certify_projected f25k6r12 with chart_f25k6r12 giving score_f25k6r12
+certify_projected f25k6r13 with chart_f25k6r13 giving score_f25k6r13
+
+end MMSFormal.MomentTwelve.Fixed

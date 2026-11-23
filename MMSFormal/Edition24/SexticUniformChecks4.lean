@@ -1,0 +1,18 @@
+import MMSFormal.Edition24.SexticUniformData
+
+namespace MMSFormal.Edition24.Sextic.Uniform
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 5000000
+
+theorem row8_checked : (row 8).checked = true := by
+  apply decide_eq_true
+  intro x t
+  fin_cases x <;> fin_cases t <;> decide +kernel
+
+theorem row9_checked : (row 9).checked = true := by
+  apply decide_eq_true
+  intro x t
+  fin_cases x <;> fin_cases t <;> decide +kernel
+
+end MMSFormal.Edition24.Sextic.Uniform

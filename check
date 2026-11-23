@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Build and audit exactly one public proof.
+set -euo pipefail
+cd "$(dirname "$0")"
+case "${1:-literature}" in
+  literature) root=MMSFormal; audit=Audit ;;
+  complete) root=MMSFormal.Complete; audit=AuditComplete ;;
+  *) echo "Usage: ./check [literature|complete]" >&2; exit 2 ;;
+esac
+[[ $# -le 1 ]] || { echo "Usage: ./check [literature|complete]" >&2; exit 2; }
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+export MMS_MEMORY_MAX="${MMS_MEMORY_MAX:-64G}"
+
+edition="${MMS_EDITION24_SOURCES:-../ideas/MMS_24_page_edition_sources}"
+if [[ -n "${MMS_EDITION24_SOURCES:-}" || -d "$edition" ]]; then
+  python3 scripts/check_edition24_sources.py "$edition"
+fi
+./lakew env python3 scripts/build_certificates.py "$root"
+./lakew build "+$audit"

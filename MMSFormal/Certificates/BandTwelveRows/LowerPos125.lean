@@ -1,0 +1,17 @@
+import MMSFormal.Certificates.BandTwelveMarkedRecover
+import MMSFormal.Certificates.BandTwelveKernel
+import MMSFormal.Certificates.BandTwelveStage
+
+namespace MMSFormal.MomentTwelve.Band.LowerPos125
+open Archive Bernstein
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+build_mark_cache lowerPos125 as cache with cache_eq
+check_draw_blocks cache as blocks
+
+theorem checked (q : DrawIndex) : checkMarked lowerPos125 q = true :=
+  marked_of_cache lowerPos125 cache cache_eq (by_blocks _ blocks) q
+
+end MMSFormal.MomentTwelve.Band.LowerPos125

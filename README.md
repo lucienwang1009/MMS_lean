@@ -40,6 +40,27 @@ From the repository root, use Lean 4.24.0 and Python 3.10 or newer. With elan in
 
 Each check compares the 61 Appendix C records with the Lean declarations, builds the selected proof and audits its statement, axioms and certificate dependencies. The complete proof also uses 204 small-rank fixed records and 55 small-rank two-mark rectangles. To reduce parallel memory use, set `MMS_CHECK_JOBS=1` before the check. To build just an entry point, use `lake build` or `lake build +MMSFormal.Complete`. [Paper audit](Audit.lean) · [Complete audit](AuditComplete.lean)
 
+## Requirements
+
+Measured on the latest `school_server` reference run. Your results will vary.
+
+| Resource | Incremental check | Clean project build |
+|---|---|---|
+| Wall-clock time | 3.51 s paper edition / 3.30 s complete edition | 48 min 20 s for both entries in one parallel run |
+| Single Lean process RAM | Unrecorded | 22.7 GiB RSS observed for `MomentTwelveCheckTwelve` |
+| Total build RAM | Unrecorded | At least 210 GiB observed across the parallel build |
+| Disk | 9.4 GiB for the retained `.lake` directory | Same retained build, including mathlib and the Lean toolchain |
+
+Three qualifications on those figures:
+
+- The clean-build timing reused mathlib and two bootstrap modules.
+- The RAM figures are observed samples, not recorded peaks. The build does not establish a minimum RAM requirement.
+- The parallel reference run used a separate 328 GiB cap.
+
+`MMS_CHECK_JOBS` defaults to `2` and controls certificate concurrency. Set it to `1` to process one heavy module at a time, which lowers peak memory at the cost of wall-clock time. `MMS_MEMORY_MAX` defaults to `64G` for the managed `systemd-run` scope, where `systemd-run` is available.
+
+If you only want to inspect the formal statement or run the Appendix C comparison, neither the full build nor this memory budget is needed: `python3 scripts/check_edition24_sources.py` uses the standard library alone.
+
 ## Reproduce Appendix C
 
 The original supplementary programs and data are bundled in [paper/verification](paper/verification). The following two commands can be run independently of Lean.

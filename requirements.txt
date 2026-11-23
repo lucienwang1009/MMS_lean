@@ -1,0 +1,12 @@
+# Python dependencies for the Appendix C verification programs.
+#
+#   python3 -m pip install -r requirements.txt
+#
+# The Lean build itself needs no Python packages; only paper/verification and
+# scripts/build_certificates.py import NumPy or SymPy. Run the verifier with
+# assertions enabled (do not pass -O).
+#
+# Recorded with Python 3.12.14.
+
+numpy==2.3.5
+sympy==1.14.0

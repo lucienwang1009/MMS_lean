@@ -5,7 +5,9 @@ toolchain="${MMS_LEAN_TOOLCHAIN:-}"
 if [[ -n "$toolchain" && "$toolchain" != /* ]]; then toolchain="$PWD/$toolchain"; fi
 cd "$(dirname "$0")"
 version=$(sed 's/^leanprover\/lean4:v//' lean-toolchain)
+bundled="$PWD/.lake/toolchain/lean-$version-linux"
 sibling="$PWD/../mms-lean37/toolchain/lean-$version-linux"
+if [[ -z "$toolchain" && -x "$bundled/bin/lake" ]]; then toolchain="$bundled"; fi
 if [[ -z "$toolchain" && -x "$sibling/bin/lake" ]]; then toolchain="$sibling"; fi
 if [[ -n "$toolchain" ]]; then
   if [[ ! -x "$toolchain/bin/lake" ]]; then
@@ -25,7 +27,7 @@ elif ! command -v lake >/dev/null; then
   fi
 fi
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
-if [[ -x "$sibling/bin/lake" ]] && command -v systemd-run >/dev/null; then
+if [[ -x "$bundled/bin/lake" || -x "$sibling/bin/lake" ]] && command -v systemd-run >/dev/null; then
   exec systemd-run --user --scope --quiet --property="MemoryMax=${MMS_MEMORY_MAX:-64G}" lake "$@"
 fi
 exec lake "$@"

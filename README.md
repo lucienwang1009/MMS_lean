@@ -12,6 +12,8 @@ On November 30, a group from Nanjing University posted a paper proving MMS for \
 
 I’m sad about how this turned out. I suppose this is part of doing mathematics in the age of AI, and I imagine things will only get wilder from here. As for me, I don’t think I’ll stay in academia. I want to thank my boyfriend again, and hope everybody happy everyday.
 
+And Badminton is not bad, suckers:)
+
 
 # The Manickam–Miklós–Singhi theorem in Lean 4
 

@@ -1,3 +1,16 @@
+Before I tell the story of this proof, I want to thank my boyfriend, Jacopo Guidolin. He has been by my side through the hardest years of my PhD. I’ve learned from him that there’s more to life than whether I succeed or fail, and that some things are worth doing just for the fun of it.
+
+My name is Jianhang Ai, and I’m a PhD student at the Czech Technical University in Prague. For several years, I’ve worked on questions related to the Manickam–Miklós–Singhi (MMS) conjecture under the guidance of Professor Ondřej Kuželka and Professor Christos Pelekis.
+How the proof came together
+On November 17, the day Astra 6.2 was released, I was working on a conjecture related to MMS. With Astra’s help, I found a proof of MMS itself for \(n \ge 22k\). By the end of that night, I’d brought the bound down to \(n \ge 4.15k\).
+
+On November 22, I completed the proof for the full conjectured range of \(n \ge 4k\). I’m grateful to my friend Lucien Wang (Yuanhong Wang), who helped me set up this repository for the Lean formalization.
+
+My collaborator and I thought of that first proof as a mine. We wanted to keep digging in the hope of finding a proof from the Book, one that would let us see at a glance why \(4k\) is enough.
+
+On November 30, a group from Nanjing University posted a paper proving MMS for \(n \ge 4k\). That’s when I decided to make this repository public.
+
+
 # The Manickam–Miklós–Singhi theorem in Lean 4
 
 [Read the Lean proof alongside the paper](docs/proof-map.md)

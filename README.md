@@ -1,4 +1,4 @@
-Before I tell the story of this proof, I want to thank my boyfriend, Jacopo Guidolin. He has been by my side through the hardest years of my PhD. I’ve learned from him that there’s more to life than whether I succeed or fail, and that some things are worth doing just for the fun of it.
+Before I tell the story of this proof, __I want to thank my boyfriend, Jacopo Guidolin. He has been by my side through the hardest years of my PhD. I’ve learned from him that there’s more to life than whether I succeed or fail, and that some things are worth doing just for the fun of it.__
 
 My name is Jianhang Ai, and I’m a PhD student at the Czech Technical University in Prague. For several years, I’ve worked on questions related to the Manickam–Miklós–Singhi (MMS) conjecture under the guidance of Professor Ondřej Kuželka and Professor Christos Pelekis.
 How the proof came together
@@ -10,9 +10,9 @@ My collaborator and I thought of that first proof as a mine. We wanted to keep d
 
 On November 30, a group from Nanjing University posted a paper proving MMS for \(n \ge 4k\). That’s when I decided to make this repository public.
 
-I’m sad about how this turned out. I suppose this is part of doing mathematics in the age of AI, and I imagine things will only get wilder from here. As for me, I don’t think I’ll stay in academia. I want to thank my boyfriend again, and hope everybody happy everyday.
+I’m sad about how this turned out. I suppose this is part of doing mathematics in the age of AI, and I imagine things will only get wilder from here. As for me, I don’t think I’ll stay in academia. __I want to thank my boyfriend again, and hope everybody happy everyday.__
 
-And Badminton is not bad, suckers:)
+# Badminton is not bad, suckers:)
 
 
 # The Manickam–Miklós–Singhi theorem in Lean 4

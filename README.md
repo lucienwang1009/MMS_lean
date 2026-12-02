@@ -1,7 +1,8 @@
 Before I tell the story of this proof, __I want to thank my boyfriend, Jacopo Guidolin. He has been by my side through the hardest years of my PhD. I’ve learned from him that there’s more to life than whether I succeed or fail, and that some things are worth doing just for the fun of it.__
 
-My name is Jianhang Ai, and I’m a PhD student at the Czech Technical University in Prague. For several years, I’ve worked on questions related to the Manickam–Miklós–Singhi (MMS) conjecture under the guidance of Professor Ondřej Kuželka and Professor Christos Pelekis.
-How the proof came together
+My name is Jianhang Ai, and I’m a PhD student at the Czech Technical University in Prague. For several years, I’ve worked on questions related to the Manickam–Miklós–Singhi (MMS) conjecture under the guidance of Professor Ondřej Kuželka and Professor Christos Pelekis. Thank you for all the help they've given me. I am very grateful to get to know them. Ondřej has always been patient and tolerant to me. Christos has imparted a lot of wisdom to me. 
+
+__How the proof came together__
 On November 17, the day Astra 6.2 was released, I was working on a conjecture related to MMS. With Astra’s help, I found a proof of MMS itself for \(n \ge 22k\). By the end of that night, I’d brought the bound down to \(n \ge 4.15k\).
 
 On November 22, I completed the proof for the full conjectured range of \(n \ge 4k\). I’m grateful to my friend Lucien Wang (Yuanhong Wang), who helped me set up this repository for the Lean formalization.

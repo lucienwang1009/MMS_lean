@@ -13,7 +13,7 @@ On November 30, a group from Nanjing University posted a paper proving MMS for \
 
 I’m sad about how this turned out. I suppose this is part of doing mathematics in the age of AI, and I imagine things will only get wilder from here. __I want to thank my boyfriend again, and hope everybody happy everyday.__
 
-__ Good news updates: We are collaborating now. Thank you for involving me, Dr. Fan and Dr. Chen__
+__Good news updates: We are collaborating now. Thank you for involving me, Dr. Fan and Dr. Chen__
 
 # Badminton is not bad, suckers:)
 

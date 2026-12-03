@@ -9,9 +9,11 @@ On November 22, I completed the proof for the full conjectured range of \(n \ge 
 
 My collaborator and I thought of that first proof as a mine. We wanted to keep digging in the hope of finding a proof from the Book, one that would let us see at a glance why \(4k\) is enough.
 
-On November 30, a group from Nanjing University posted a paper proving MMS for \(n \ge 4k\). That’s when I decided to make this repository public.
+On November 30, a group from Nanjing University posted a paper proving MMS for \(n \ge 4k\). That’s when I decided to make this repository public. 
 
-I’m sad about how this turned out. I suppose this is part of doing mathematics in the age of AI, and I imagine things will only get wilder from here. As for me, I don’t think I’ll stay in academia. __I want to thank my boyfriend again, and hope everybody happy everyday.__
+I’m sad about how this turned out. I suppose this is part of doing mathematics in the age of AI, and I imagine things will only get wilder from here. __I want to thank my boyfriend again, and hope everybody happy everyday.__
+
+__ Good news updates: We are collaborating now. Thank you for involving me, Dr. Fan and Dr. Chen__
 
 # Badminton is not bad, suckers:)
 
